@@ -29,3 +29,6 @@ git add -A && git commit -m "Update content" && git push
 ```
 
 Scripture: World English Bible (public domain). Lexicon: Strong's Hebrew & Greek dictionaries (public domain, openscriptures).
+
+## License
+MIT — see [LICENSE](LICENSE). Scripture quotations are from the World English Bible (WEB), which is in the public domain.
