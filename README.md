@@ -1,34 +1,65 @@
-# POP-WORD — The Truth of the Truth
+# POP·WORD — The Truth of the Truth
 
-Offline-first Bible study app in David's personal format: Master Introduction → every chapter → Final Masterclass Review.
+*The lamp unto my feet and the light unto my path.*
 
-This folder is the **deployable copy** of the POP-WORD app, restructured so `index.html` sits at the root — ready for GitHub Pages. The main project (content sources, build pipeline, generation workflow) lives in `C:\Users\David\Documents\Projects\POP-WORD`; this copy is regenerated from it and should not be edited by hand.
+POP·WORD is a free, offline-first Bible study web app. Each book of the Bible is studied in depth:
 
-## Host on GitHub Pages
+- a **Master Introduction**;
+- **every chapter**, verse by verse;
+- a **Final Masterclass Review** that sums up the book and leads into the next one.
 
-1. Create a new repository on GitHub (e.g. `pop-word`).
-2. From this folder, push it:
-   ```
-   git remote add origin https://github.com/<your-username>/pop-word.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Source: Deploy from a branch → Branch: main, folder: / (root) → Save**.
-4. Your app will be live at `https://<your-username>.github.io/pop-word/` — index.html is served directly.
+**Live:** https://alkapop.github.io/POP-WORD-PAGES/
 
-## Updating after new books are generated
+## What's inside
 
-In the main project, after a book is verified and built (`node build/build-data.mjs`), re-copy the app into this folder:
+- **36 finished books:**
+  - the whole New Testament;
+  - the five books of Moses (Genesis – Deuteronomy);
+  - Zephaniah, Haggai, Zechariah and Malachi.
 
-```powershell
-Copy-Item C:\Users\David\Documents\Projects\POP-WORD\app\css   . -Recurse -Force
-Copy-Item C:\Users\David\Documents\Projects\POP-WORD\app\data  . -Recurse -Force
-Copy-Item C:\Users\David\Documents\Projects\POP-WORD\app\js    . -Recurse -Force
-Copy-Item C:\Users\David\Documents\Projects\POP-WORD\app\index.html . -Force
-git add -A && git commit -m "Update content" && git push
-```
+  The remaining Old Testament books are shown as "sealed" on the home scroll until they are written.
+- **Every verse** comes from the World English Bible. Its key words are tagged to the original Hebrew or Greek word, with its Strong's number.
+- **Word families.** One English word can hide several original words. "Love", for example, can be ἀγαπάω or φιλέω, and "power" can be δύναμις or ἐξουσία. Tapping a word shows:
+  - its family, with anchor verses;
+  - every place it is tagged across the site, and how it was translated there.
+- **Every chapter study includes:**
+  - visual meditations;
+  - commentary, with its New Testament connection;
+  - a five-word lexicon;
+  - Holy Spirit revelation;
+  - life application;
+  - a prayer;
+  - story connections.
 
-Scripture: World English Bible (public domain). Lexicon: Strong's Hebrew & Greek dictionaries (public domain, openscriptures).
+## Using the app
 
-## License
-MIT — see [LICENSE](LICENSE). Scripture quotations are from the World English Bible (WEB), which is in the public domain.
+- **Search**
+  - Covers references (`jn 3:16`, `1 Cor 13`), verse text, Hebrew and Greek words, and Strong's numbers.
+  - Optionally includes the study notes as well.
+- **Finding a book:** filters by testament, reading status and section; a Go-to picker for any book and chapter; and a Continue reading card.
+- **Works offline**
+  - Installs as an app.
+  - Opens without a connection.
+  - "Save this book for offline" keeps a whole book on the device.
+- **Built for phones first**, with light and dark themes. It respects reduced-motion settings.
+
+## How the content is checked
+
+Before anything is published:
+
+- every quotation is checked against the exact World English Bible text;
+- every Strong's number and word tag is validated;
+- the English word in each tag must appear in its verse;
+- automated browser tests open every page, and exercise search, offline use and phone-to-desktop layouts.
+
+## About this repository
+
+This repository is the published build of the app: static HTML, CSS and JavaScript served by GitHub Pages. It is generated from the source project and is not edited by hand.
+
+Developed with Claude Code.
+
+## Credits & licence
+
+- **Scripture:** World English Bible (WEB), public domain.
+- **Lexicon:** Strong's Hebrew and Greek dictionaries, public domain (Open Scriptures).
+- **Code:** MIT. See [LICENSE](LICENSE).
