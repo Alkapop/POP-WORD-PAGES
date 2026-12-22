@@ -66,6 +66,15 @@ Tokens are defined per theme on `body[data-theme="dark"]` / `body[data-theme="li
 - Easing: `--ease-lux: cubic-bezier(0.22, 1, 0.36, 1)`; theme fades take 0.6s, hovers 0.25s.
 - Rules: 1px `--hairline` lines, often flanking a small icon (`.diamond-rule`, `.hero-rule`).
 
+### The Old Testament scroll
+- **Home:** parchment between two rolls held by `position: sticky`; `js/scroll.js` only turns them
+  (`--d` thickness, `--turn`, `--angle`). Don't move them by script, and don't give an ancestor
+  `overflow: hidden` or `auto` (`body` uses `overflow-x: clip` so a locked page keeps them in place).
+- **Chapters:** `#unroll` parts from the middle when an Old Testament document opens and closes when it
+  is left; a tap, key or wheel finishes it. New Testament pages have none of this.
+- Reduced motion: the scroll is simply open and nothing unrolls. Its tokens (`--parch…`, `--wood…`,
+  `--roll…`, `--script`) exist in both themes.
+
 ### Responsive breakpoints
 | Query | Use |
 |---|---|
@@ -118,14 +127,14 @@ Icons are inline SVG from `js/icons.js` (`POPIcons.get(name)`), class `.pw-ico`,
   - `aside#lexicon-panel` with `#lexicon-scrim`;
   - `footer#colophon`.
 - Every control is a real `<button>` with a `title`, plus an `aria-label` where the button shows only an icon.
-- All scripts are `defer`, in dependency order: data → icons/sound/music → loader → scroll → render → nav → search → app.
+- All scripts are `defer`, in dependency order: data → icons/sound/music/songs → loader → scroll → render → nav → search → app.
 - **Never load book data from `index.html`.** Pages fetch what they need through `js/loader.js` (`POPLoad`).
   A finished book appears automatically from the catalog.
 
 ### CSS (`css/style.css`)
 - One stylesheet, organised in sections headed `/* ── Section ───── */`:
   Icon system · Top bar · Main view · Home · Book journey · Document reader · Lexicon panel ·
-  Word study · Footer · Responsive · Search layer · Go-to picker.
+  Word study · Footer · Responsive · The Old Testament scroll · Search layer · Go-to picker · Music panel.
 - Class names are short, flat and kebab-case, named for the thing they are:
   `.book-card`, `.station-node`, `.scripture-frame`, `.verse`, `.lex-row`, `.verse-of-fire`, `.titled-block`.
   No BEM, no utility classes, no preprocessors.
@@ -138,11 +147,14 @@ Icons are inline SVG from `js/icons.js` (`POPIcons.get(name)`), class `.pw-ico`,
   no frameworks or libraries.
 - **One IIFE per file, exposing one namespace:**
   - `window.POPLoad` (loader) and `POPRender` (render);
-  - `POPIcons`, `POPSound`, `POPMusic`;
+  - `POPIcons`, `POPSound`, `POPMusic` (the built-in score: play and stop only);
+  - `POPSongs` (on/off, what plays, the reader's own songs and the music panel `#/music`);
+  - `POPScroll` (the Old Testament scroll);
   - `POPSearch` and `POPNav`;
   - `POPStore`, `POPLexicon`, `POPGo` and `POPOverlay` (app).
 - **Storage is always guarded.** Use `lsGet` / `lsSet` (try/catch), exposed as `POPStore`; storage may
   be missing on `file://` or in private mode. The keys are all prefixed `popword-`.
+  The reader's songs are kept in IndexedDB (`popword-songs`) and are never uploaded.
 - **Escape all text** before it goes into HTML: `esc()`, and `nl()` where line breaks must be kept
   (both in `render.js`).
 - **Loading:**
